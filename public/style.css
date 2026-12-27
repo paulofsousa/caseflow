@@ -1,0 +1,290 @@
+:root {
+  --bg: #f3f1fa;
+  --panel: #ffffff;
+  --ink: #222034;
+  --muted: #615f76;
+  --line: #e2dff0;
+  --accent: #5a3bcb;
+  --wash: #efebff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+body,
+button,
+input {
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+main,
+footer,
+header {
+  width: min(1200px, 94%);
+  margin: auto;
+}
+header,
+footer,
+.row,
+.tools,
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+header a {
+  text-decoration: none;
+  font-weight: 550;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  color: var(--panel);
+  background: var(--accent);
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 21px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(29px, 4vw, 53px);
+  line-height: 1.06;
+  letter-spacing: -0.052em;
+  font-weight: 650;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+h3 {
+  font-size: 16px;
+  letter-spacing: -0.2px;
+}
+.intro {
+  padding: clamp(20px, 4vh, 42px) 0 26px;
+}
+.intro p {
+  margin-top: 11px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(302px, 1fr);
+  gap: 18px;
+}
+.card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 20px;
+  padding: clamp(17px, 2vw, 28px);
+  min-width: 0;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.label,
+small {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+}
+.label {
+  margin-bottom: 9px;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--wash);
+  color: var(--accent);
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+.number {
+  font-size: clamp(25px, 3vw, 40px);
+  line-height: 1.17;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 10px 15px;
+  background: var(--panel);
+  max-width: 100%;
+  min-width: 0;
+}
+input,
+select {
+  width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 550;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--wash);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.main,
+button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--panel);
+  border-color: transparent;
+}
+.tools {
+  justify-content: flex-start;
+  gap: 8px;
+}
+svg {
+  display: block;
+  max-width: 100%;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  margin: 0;
+}
+.note {
+  background: var(--wash);
+  border-radius: 13px;
+  padding: 16px;
+  font-size: 14px;
+}
+.note strong {
+  color: var(--accent);
+}
+.muted,
+footer {
+  color: var(--muted);
+  font-size: 14px;
+}
+.list {
+  display: grid;
+  gap: 9px;
+}
+.list button {
+  text-align: left;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.gap {
+  margin: 17px 0;
+}
+footer {
+  padding: 20px 0;
+  font-size: 12px;
+}
+input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+}
+.chart {
+  background: var(--bg);
+  border-radius: 14px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+label {
+  font-size: 13px;
+  font-weight: 550;
+}
+label input {
+  margin-top: 5px;
+}
+@media (max-width: 780px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header {
+    height: 62px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .intro {
+    padding: 22px 0;
+  }
+  .tools button {
+    padding: 8px 11px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  main,
+  footer,
+  header {
+    width: 92%;
+  }
+  footer {
+    align-items: start;
+    flex-direction: column;
+  }
+  .label,
+  small {
+    font-size: 10px;
+  }
+  .number {
+    font-size: 27px;
+  }
+  button {
+    font-size: 13px;
+  }
+}
